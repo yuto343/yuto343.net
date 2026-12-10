@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "name": "writing",
+      "label": "執筆",
+      "description": "ほかの媒体（CodeGrid、Zenn、Qiita など）に書いた記事への案内。本文は持たず、タイムラインから link の先へ飛ぶ。",
+      "path": "src/content/writing",
+      "extensions": ["md"],
+      "filename": "記事の題を短い英語にしたもの。",
+      "pages": { "list": "/writing" },
+      "fields": [
+        { "type": "text", "name": "title", "label": "タイトル", "required": true },
+        { "type": "text", "name": "at", "label": "掲載先", "required": true, "note": "媒体の名前。既存の表記に合わせる: CodeGrid、Zenn、Qiita。" },
+        { "type": "date", "name": "date", "label": "公開日", "required": true },
+        { "type": "text", "name": "link", "label": "記事の URL", "required": true, "pattern": "^https?://", "note": "タイムラインの項目はこの URL に飛ぶ。" },
+        { "type": "boolean", "name": "draft", "label": "下書き", "required": true, "default": false }
+      ]
+    },
+    {
+      "name": "event",
+      "label": "登壇",
+      "description": "登壇したイベントと、その振り返り。",
+      "path": "src/content/event",
+      "extensions": ["md", "mdx"],
+      "filename": "URL の一部になる（/event/<名前>）。イベントの名前を短い英語にしたもの。",
+      "pages": { "entry": "/event/{name}", "list": "/event" },
+      "fields": [
+        { "type": "text", "name": "title", "label": "タイトル", "required": true, "note": "発表の題。" },
+        { "type": "text", "name": "at", "label": "イベント名", "required": true },
+        { "type": "date", "name": "date", "label": "開催日", "required": true },
+        { "type": "text", "name": "link", "label": "外部の URL", "pattern": "^https?://", "note": "入れると、タイムラインの項目は自分のページではなくこの URL に飛ぶ。ふつうは入れない。" },
+        { "type": "boolean", "name": "draft", "label": "下書き", "required": true, "default": false },
+        { "type": "body", "name": "body", "label": "本文" }
+      ]
+    },
+    {
+      "name": "development",
+      "label": "開発",
+      "description": "作ったもの（サイト、アプリ）の紹介。",
+      "path": "src/content/development",
+      "extensions": ["md", "mdx"],
+      "filename": "URL の一部になる（/development/<名前>）。作ったものの名前。",
+      "pages": { "entry": "/development/{name}", "list": "/development" },
+      "fields": [
+        { "type": "text", "name": "title", "label": "タイトル", "required": true },
+        { "type": "text", "name": "at", "label": "公開先", "note": "既存の表記に合わせる: web、App Store。" },
+        { "type": "date", "name": "date", "label": "公開日", "required": true },
+        { "type": "text", "name": "link", "label": "外部の URL", "pattern": "^https?://", "note": "入れると、タイムラインの項目は自分のページではなくこの URL に飛ぶ。" },
+        { "type": "boolean", "name": "draft", "label": "下書き", "required": true, "default": false },
+        { "type": "body", "name": "body", "label": "本文" }
+      ]
+    },
+    {
+      "name": "career",
+      "label": "経歴",
+      "description": "入学、卒業、入社などの節目。",
+      "path": "src/content/career",
+      "extensions": ["md"],
+      "filename": "URL の一部になる（/career/<名前>）。",
+      "pages": { "entry": "/career/{name}", "list": "/career" },
+      "fields": [
+        { "type": "text", "name": "title", "label": "タイトル", "required": true },
+        { "type": "date", "name": "date", "label": "日付", "required": true },
+        { "type": "boolean", "name": "draft", "label": "下書き", "required": true, "default": false },
+        { "type": "body", "name": "body", "label": "本文" }
+      ]
+    }
+  ]
+}

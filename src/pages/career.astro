@@ -1,9 +1,8 @@
 ---
 import BaseLayout from "../layouts/base-layout.astro";
 import Timeline from "../components/index/timeline.astro";
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-const eventCollection = await getCollection("career");
+import { getTimelineEntries } from "../libs/content";
+const eventCollection = await getTimelineEntries("career");
 
 const sortedEvents = eventCollection.sort(
   ({ data: { date: a } }, { data: { date: b } }) => b.getTime() - a.getTime()

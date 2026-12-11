@@ -1,36 +1,20 @@
 ---
 import { useConstants } from "../../libs/use-constants";
 import { FONT_SIZE, COLOR, SPACING, TIMELINE_TYPES } from "../../constants";
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
 import { formatDate } from "../../libs/date";
 import Layout from "../../layouts/base-layout.astro";
-import Draft from "../../components/event/draft.astro";
+import { getAllTimelineEntries } from "../../libs/content";
+import type { TimelineEntry } from "../../libs/content";
 
 export async function getStaticPaths() {
-  const eventCollection = await getCollection("event");
-  const careerCollection = await getCollection("career");
-  const developmentCollection = await getCollection("development");
-  const writingCollection = await getCollection("writing");
-
-  let events: Array<
-    | CollectionEntry<"career">
-    | CollectionEntry<"development">
-    | CollectionEntry<"event">
-    | CollectionEntry<"writing">
-  > = [
-    ...eventCollection,
-    ...careerCollection,
-    ...developmentCollection,
-    ...writingCollection,
-  ];
+  const events = await getAllTimelineEntries();
   return events.map((event) => ({
     params: { slug: event.slug, type: event.collection },
     props: { event },
   }));
 }
 interface Props {
-  event: CollectionEntry<"event">;
+  event: TimelineEntry;
 }
 
 const { event } = Astro.props;
@@ -42,28 +26,20 @@ const category = TIMELINE_TYPES.find(
 
 <Layout>
   <div>
-    {
-      event.data.draft ? (
-        <Draft />
-      ) : (
-        <>
-          <div>
-            <h1>{event.data.title}</h1>
+    <div>
+      <h1>{event.data.title}</h1>
 
-            <time>{formatDate(event.data.date)}</time>
-            {event.data.at && <p>{event.data.at}</p>}
-          </div>
-          <div class='contentContainer'>
-            <Content />
-          </div>
-          <div class="footer">
-            <span>Thanks for reading!</span>
-            <a href={`/${category?.slug}`}>{category?.title}一覧に戻る</a>
-            <a href="/">一覧に戻る</a>
-          </div>
-       </>
-      )
-    }
+      <time>{formatDate(event.data.date)}</time>
+      {event.data.at && <p>{event.data.at}</p>}
+    </div>
+    <div class='contentContainer'>
+      <Content />
+    </div>
+    <div class="footer">
+      <span>Thanks for reading!</span>
+      <a href={`/${category?.slug}`}>{category?.title}一覧に戻る</a>
+      <a href="/">一覧に戻る</a>
+    </div>
   </div>
 </Layout>
 

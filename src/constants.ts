@@ -1,5 +1,5 @@
 export const COLOR = {
-  GRAY100: "#f1f5f9",
+  GRAY100: "#f1f5f8",
   GRAY200: "#e5e5e5",
   GRAY300: "#cbd5e1",
   GRAY500: "#64748b",
